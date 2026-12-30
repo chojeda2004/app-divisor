@@ -98,7 +98,7 @@
                 android:text="1280"
                 android:textColor="#FFFFFF"
                 android:hint="Ancho"
-                android:hintTextColor="#91A0B5" />
+                android:textColorHint="#91A0B5" />
 
             <EditText
                 android:id="@+id/heightInput"
@@ -110,7 +110,7 @@
                 android:text="720"
                 android:textColor="#FFFFFF"
                 android:hint="Alto"
-                android:hintTextColor="#91A0B5" />
+                android:textColorHint="#91A0B5" />
         </LinearLayout>
 
         <Button
