@@ -17,7 +17,10 @@ class MainActivity : AppCompatActivity() {
 
     private val notificationPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { requestScreenCapture() }
+    ) { granted ->
+        if (granted) requestScreenCapture()
+        else binding.statusText.text = "Activa las notificaciones para poder usar el botón Capturar QR mientras WhatsApp está abierto."
+    }
 
     private val screenCapturePermission = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
