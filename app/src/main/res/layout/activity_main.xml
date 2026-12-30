@@ -1,68 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="#101827"
-    android:padding="16dp">
+    android:fillViewport="true">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="QR SPLIT"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:textSize="25sp"
-        android:letterSpacing="0.08"
-        android:paddingBottom="6dp" />
+        android:orientation="vertical"
+        android:padding="20dp">
 
-    <TextView
-        android:id="@+id/statusText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Cámara QR lista para iniciar"
-        android:textColor="#B8C4D8"
-        android:textSize="14sp"
-        android:paddingBottom="12dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="QR SPLIT BRIDGE"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="25sp"
+            android:paddingBottom="8dp" />
 
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#000000"
-        app:implementationMode="compatible" />
+        <TextView
+            android:id="@+id/statusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Prepara el puente de imagen para el escáner de WhatsApp."
+            android:textColor="#B8C4D8"
+            android:textSize="14sp"
+            android:paddingBottom="18dp" />
 
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Resultado del QR"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:paddingTop="12dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="¿En qué mitad aparece el QR?"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp" />
 
-    <TextView
-        android:id="@+id/resultText"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="52dp"
-        android:text="Apunta al código QR que aparece en la otra mitad de la pantalla."
-        android:textColor="#DCE6F5"
-        android:textSize="14sp"
-        android:padding="10dp"
-        android:background="#1D2A3D" />
+        <RadioGroup
+            android:id="@+id/cropGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="6dp"
+            android:paddingBottom="16dp">
 
-    <Button
-        android:id="@+id/splitButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Abrir otra aplicación en pantalla dividida"
-        android:layout_marginTop="12dp" />
+            <RadioButton
+                android:id="@+id/cropTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="Mitad superior"
+                android:textColor="#E5EDF8" />
 
-    <Button
-        android:id="@+id/pickAppButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Cómo activar la pantalla dividida" />
-</LinearLayout>
+            <RadioButton
+                android:id="@+id/cropBottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mitad inferior"
+                android:textColor="#E5EDF8" />
+
+            <RadioButton
+                android:id="@+id/cropLeft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mitad izquierda"
+                android:textColor="#E5EDF8" />
+
+            <RadioButton
+                android:id="@+id/cropRight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mitad derecha"
+                android:textColor="#E5EDF8" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tamaño del vídeo que recibirá la cámara virtual"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:paddingBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/widthInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:inputType="number"
+                android:text="1280"
+                android:textColor="#FFFFFF"
+                android:hint="Ancho"
+                android:hintTextColor="#91A0B5" />
+
+            <EditText
+                android:id="@+id/heightInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:inputType="number"
+                android:text="720"
+                android:textColor="#FFFFFF"
+                android:hint="Alto"
+                android:hintTextColor="#91A0B5" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/startButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Preparar captura de pantalla" />
+
+        <Button
+            android:id="@+id/stopButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Detener captura" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="18dp"
+            android:textColor="#F7D48A"
+            android:textSize="13sp"
+            android:text="IMPORTANTE: esta app no reemplaza por sí sola la cámara de WhatsApp. Para que WhatsApp reciba el QR se necesita instalar VCAM y parchear únicamente la instancia que escanea mediante LSPatch. La firma de esa instancia puede cambiar; haz copia de seguridad antes de modificarla." />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="12dp"
+            android:textColor="#B8C4D8"
+            android:textSize="13sp"
+            android:text="Flujo: prepara la captura aquí, vuelve a la pantalla dividida, deja visible el QR, abre la notificación de QR Split Bridge y pulsa «Capturar QR». Se guardará un vídeo fijo como DCIM/Camera1/virtual.mp4 para VCAM." />
+    </LinearLayout>
+</ScrollView>
